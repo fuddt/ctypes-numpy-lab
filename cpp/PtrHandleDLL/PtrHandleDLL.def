@@ -1,0 +1,18 @@
+; PtrHandleDLL.def
+;
+; __stdcall を付けた関数は、x86(32bit)ビルドだとデフォルトで
+; "_関数名@引数バイト数" という装飾名でエクスポートされてしまう
+; (例: "_CreateHandle@0")。
+; これでは Python の ctypes が "CreateHandle" という素の名前で
+; 関数を検索できず、AttributeError になってしまう。
+;
+; この .def ファイルで装飾なしの名前を明示的に指定することで、
+; x86/x64どちらのビルドでも同じ名前("CreateHandle"など)で
+; エクスポートされるようにする。
+
+LIBRARY PtrHandleDLL
+
+EXPORTS
+    CreateHandle
+    PrintValue
+    DestroyHandle
